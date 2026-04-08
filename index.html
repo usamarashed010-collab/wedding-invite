@@ -10,56 +10,68 @@
 <style>
 body {
   margin:0;
-  font-family: 'Cairo', sans-serif;
-  background: linear-gradient(to bottom, #fdf8f2, #ffffff);
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(#f8f5f0, #ffffff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card {
+  width:90%;
+  max-width:400px;
+  background:white;
+  border-radius:30px;
+  padding:30px;
   text-align:center;
-  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,0.1);
+  border:2px solid #d4af37;
+  animation:fadeIn 2s ease;
+}
+
+h1 {
+  color:#c9a46c;
+  margin-bottom:10px;
+}
+
+.names {
+  font-size:28px;
+  margin:20px 0;
+}
+
+.details {
+  margin-top:20px;
+  font-size:18px;
+}
+
+button {
+  margin-top:15px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#d4af37;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
 }
 
 #startScreen {
   position:fixed;
   width:100%;
   height:100%;
-  background: rgba(0,0,0,0.6);
-  color:white;
+  background:#000000cc;
   display:flex;
-  align-items:center;
   justify-content:center;
+  align-items:center;
   flex-direction:column;
-}
-
-button {
-  padding:15px 30px;
-  border:none;
-  border-radius:30px;
-  background: gold;
-  font-size:18px;
-  cursor:pointer;
-}
-
-.container {
-  opacity:0;
-  transition:1.5s;
-  padding:40px;
-}
-
-.show {
-  opacity:1;
-}
-
-h1 {
-  color:#c9a46c;
-  font-size:40px;
-}
-
-.names {
-  font-size:35px;
-  margin:20px;
-}
-
-.details {
-  font-size:20px;
-  margin-top:20px;
+  color:white;
+  z-index:10;
 }
 </style>
 </head>
@@ -71,9 +83,10 @@ h1 {
   <button onclick="start()">اضغط لفتح الدعوة</button>
 </div>
 
-<div class="container" id="main">
-  <h1>بكل حب</h1>
-  <p>ندعوكم لمشاركتنا فرحة زفافنا</p>
+<div class="card">
+  <h1>دعوة زفاف</h1>
+
+  <p>يسعدنا ويشرفنا دعوتكم<br>لمشاركتنا فرحة زفافنا</p>
 
   <div class="names">
     أسامة & شروق
@@ -87,18 +100,22 @@ h1 {
     🏛️ قاعة رويال فيستفال
   </div>
 
-  <br>
-  <button onclick="alert('ننتظركم ❤️')">تأكيد الحضور</button>
+  <button onclick="window.open('https://maps.app.goo.gl/coGSkNUmzq4GdDr86')">
+    📍 عرض الموقع
+  </button>
+
+  <button onclick="alert('ننتظركم ❤️')">
+    ❤️ تأكيد الحضور
+  </button>
 </div>
 
 <audio id="music" loop>
-  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b1c1b.mp3" type="audio/mp3">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b1c1b.mp3">
 </audio>
 
 <script>
 function start(){
   document.getElementById("startScreen").style.display="none";
-  document.getElementById("main").classList.add("show");
   document.getElementById("music").play();
 }
 </script>
