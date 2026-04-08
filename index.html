@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(to bottom, #fdf8f2, #ffffff);
+  text-align:center;
+  overflow:hidden;
+}
+
+#startScreen {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+
+button {
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background: gold;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.container {
+  opacity:0;
+  transition:1.5s;
+  padding:40px;
+}
+
+.show {
+  opacity:1;
+}
+
+h1 {
+  color:#c9a46c;
+  font-size:40px;
+}
+
+.names {
+  font-size:35px;
+  margin:20px;
+}
+
+.details {
+  font-size:20px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+  <h2>دعوة زفاف</h2>
+  <button onclick="start()">اضغط لفتح الدعوة</button>
+</div>
+
+<div class="container" id="main">
+  <h1>بكل حب</h1>
+  <p>ندعوكم لمشاركتنا فرحة زفافنا</p>
+
+  <div class="names">
+    أسامة & شروق
+  </div>
+
+  <p>💍 بداية حكاية جديدة</p>
+
+  <div class="details">
+    📅 6 / 5 / 2026 <br><br>
+    📍 دمياط – فرسكور <br>
+    🏛️ قاعة رويال فيستفال
+  </div>
+
+  <br>
+  <button onclick="alert('ننتظركم ❤️')">تأكيد الحضور</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b1c1b.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function start(){
+  document.getElementById("startScreen").style.display="none";
+  document.getElementById("main").classList.add("show");
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
